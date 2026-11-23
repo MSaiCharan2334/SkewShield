@@ -1,4 +1,5 @@
 """Spark session construction. Crucially, event logging is enabled pre-start."""
+import os
 from pathlib import Path
 from pyspark.sql import SparkSession
 
@@ -16,6 +17,13 @@ def build_spark(profile: str, strategy_mode: str, eventlog_directory: Path, mast
         raise ValueError("strategy_mode must be controlled or unrestricted")
     eventlog_directory.mkdir(parents=True, exist_ok=True)
     tuning = AQE_PROFILES[profile]
+    skew_enabled = os.environ.get(
+        "SKEWSHIELD_AQE_SKEW_ENABLED", "true"
+    ).lower()
+    if skew_enabled not in ("true", "false"):
+        raise ValueError(
+            "SKEWSHIELD_AQE_SKEW_ENABLED must be true or false"
+        )
     builder = (SparkSession.builder.appName(f"SkewShield-{profile}-{strategy_mode}")
                .master(master)
                .config("spark.ui.enabled", "true")
@@ -23,7 +31,7 @@ def build_spark(profile: str, strategy_mode: str, eventlog_directory: Path, mast
                .config("spark.eventLog.compress", "false")
                .config("spark.eventLog.dir", eventlog_directory.resolve().as_uri())
                .config("spark.sql.adaptive.enabled", "true")
-               .config("spark.sql.adaptive.skewJoin.enabled", "true")
+               .config("spark.sql.adaptive.skewJoin.enabled", skew_enabled)
                .config("spark.sql.adaptive.skewJoin.skewedPartitionFactor", tuning["factor"])
                .config("spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes", tuning["threshold"])
                .config("spark.sql.adaptive.advisoryPartitionSizeInBytes", tuning["advisory"])
