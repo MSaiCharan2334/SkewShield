@@ -1,0 +1,57 @@
+unique runs: 193 workloads: 10 signature groups: PASS
+plans: Counter({('SortMergeJoin', True): 185, ('BroadcastHashJoin', True): 8})
+mapped applications: 176
+workload (rows,dimension keys,requested fraction,hot key,fact bytes,dim bytes), count
+(1000000, 5000, 0.4, 0, 128, 128) 21
+(300000, 5000, 0.4, 0, 128, 128) 5
+(3000000, 2000000, 0.5, 0, 128, 128) 13
+(3000000, 2000000, 0.5, 1, 128, 128) 3
+(3000000, 5000, 0.4, 0, 128, 128) 21
+(5000000, 2000000, 0.7, 0, 128, 128) 44
+(5000000, 5000, 0.1, 0, 128, 128) 10
+(5000000, 5000, 0.4, 0, 128, 128) 28
+(5000000, 5000, 0.7, 0, 128, 128) 36
+(701528, 112590, None, 1117798004521642, 174, 424) 12
+development native {"n": 4, "median_ms": 5052.75, "range_ms": [4888.8, 5120.5], "median_profile_ms": 0.0, "median_peak_task_ms": 2304.0}
+development cached {"n": 4, "median_ms": 4445.9, "range_ms": [4409.6, 4676.9], "median_profile_ms": 0.95, "median_peak_task_ms": 807.0}
+runtime reduction %: 12.010291425461395 peak reduction %: 64.97395833333333
+holdout native {"n": 4, "median_ms": 3680.3500000000004, "range_ms": [3621.1, 3907.7], "median_profile_ms": 0.0, "median_peak_task_ms": 1113.0}
+holdout cached {"n": 4, "median_ms": 3689.7, "range_ms": [3632.6, 3769.3], "median_profile_ms": 1.05, "median_peak_task_ms": 747.0}
+runtime reduction %: -0.25405192440934865 peak reduction %: 32.884097035040426
+ablation on_aqe {"n": 4, "median_ms": 3772.55, "range_ms": [3575.7, 4219.6], "median_profile_ms": 0.0, "median_peak_task_ms": 758.5}
+ablation on_static {"n": 4, "median_ms": 4245.200000000001, "range_ms": [4065.7, 4429.8], "median_profile_ms": 0.0, "median_peak_task_ms": 802.0}
+ablation off_aqe {"n": 4, "median_ms": 5073.75, "range_ms": [5038.4, 5106.3], "median_profile_ms": 0.0, "median_peak_task_ms": 2371.0}
+ablation off_static {"n": 4, "median_ms": 4585.7, "range_ms": [4358.3, 4685.8], "median_profile_ms": 0.0, "median_peak_task_ms": 774.0}
+Amazon aqe {"n": 3, "median_ms": 2870.6, "range_ms": [2739.1, 2982.5], "median_profile_ms": 0, "median_peak_task_ms": null}
+Amazon static_f4 {"n": 3, "median_ms": 3111.2, "range_ms": [3062.2, 3208.0], "median_profile_ms": 0, "median_peak_task_ms": null}
+Amazon refined_v2 {"n": 3, "median_ms": 3087.8, "range_ms": [3051.3, 3129.9], "median_profile_ms": 931.1, "median_peak_task_ms": null}
+Amazon guarded_v4 {"n": 3, "median_ms": 2854.3, "range_ms": [2742.2, 2875.5], "median_profile_ms": 0, "median_peak_task_ms": null}
+5M skew 10 aqe {"n": 3, "median_ms": 3385.7, "range_ms": [3371.9, 3457.4], "median_profile_ms": 0, "median_peak_task_ms": 718}
+5M skew 10 skewshield {"n": 3, "median_ms": 3622.4, "range_ms": [3614.5, 3669.0], "median_profile_ms": 1136.4, "median_peak_task_ms": 537}
+5M skew 40 aqe {"n": 3, "median_ms": 3387.1, "range_ms": [3372.1, 3509.9], "median_profile_ms": 0, "median_peak_task_ms": 690}
+5M skew 40 skewshield {"n": 3, "median_ms": 4264.3, "range_ms": [4140.0, 4272.5], "median_profile_ms": 1207.7, "median_peak_task_ms": 787}
+5M skew 70 aqe {"n": 3, "median_ms": 3338.7, "range_ms": [3222.6, 3352.2], "median_profile_ms": 0, "median_peak_task_ms": 1017}
+5M skew 70 skewshield {"n": 3, "median_ms": 4116.6, "range_ms": [4069.9, 4171.3], "median_profile_ms": 1164.5, "median_peak_task_ms": 774}
+phase3/scale_3m_skew40 aqe None {"n": 3, "median_ms": 2944.6, "range_ms": [2922.6, 3150.1], "median_profile_ms": 0, "median_peak_task_ms": 826}
+phase3/scale_3m_skew40 skewshield legacy {"n": 3, "median_ms": 3747.3, "range_ms": [3693.3, 3755.2], "median_profile_ms": 1230.3, "median_peak_task_ms": 692}
+phase3/scale_3m_skew40 skewshield refined {"n": 3, "median_ms": 3523.2, "range_ms": [3516.6, 3739.9], "median_profile_ms": 1168.9, "median_peak_task_ms": 669}
+phase3/scale_3m_skew40 static f=4 {"n": 3, "median_ms": 3356.7, "range_ms": [3299.5, 3601.4], "median_profile_ms": 0, "median_peak_task_ms": 813}
+phase3/scale_3m_skew40 static f=8 {"n": 3, "median_ms": 3490.8, "range_ms": [3472.5, 3530.5], "median_profile_ms": 0, "median_peak_task_ms": 811}
+phase3/scale_3m_skew40 static f=16 {"n": 3, "median_ms": 3328.9, "range_ms": [3211.8, 3339.1], "median_profile_ms": 0, "median_peak_task_ms": 739}
+phase3/scale_5m_skew40 aqe None {"n": 3, "median_ms": 3387.1, "range_ms": [3372.1, 3509.9], "median_profile_ms": 0, "median_peak_task_ms": 690}
+phase3/scale_5m_skew40 skewshield legacy {"n": 3, "median_ms": 4059.6, "range_ms": [3993.4, 4221.2], "median_profile_ms": 1158.6, "median_peak_task_ms": 742}
+phase3/scale_5m_skew40 skewshield refined {"n": 3, "median_ms": 4264.3, "range_ms": [4140.0, 4272.5], "median_profile_ms": 1207.7, "median_peak_task_ms": 787}
+phase3/scale_5m_skew40 static f=4 {"n": 3, "median_ms": 3872.1, "range_ms": [3813.5, 4032.0], "median_profile_ms": 0, "median_peak_task_ms": 906}
+phase3/scale_5m_skew40 static f=8 {"n": 3, "median_ms": 3869.3, "range_ms": [3848.1, 3905.1], "median_profile_ms": 0, "median_peak_task_ms": 747}
+phase3/scale_5m_skew40 static f=16 {"n": 3, "median_ms": 3781.8, "range_ms": [3732.2, 3893.5], "median_profile_ms": 0, "median_peak_task_ms": 815}
+phase3/profile_cache_study miss_created {"n": 1, "median_ms": 4587.6, "range_ms": [4587.6, 4587.6], "median_profile_ms": 1205.5, "median_peak_task_ms": 1180}
+phase3/profile_cache_study hit {"n": 2, "median_ms": 3941.3, "range_ms": [3818.8, 4063.8], "median_profile_ms": 1.25, "median_peak_task_ms": 884.5}
+phase3/scale_5m_skew10_cache miss_created {"n": 1, "median_ms": 3926.4, "range_ms": [3926.4, 3926.4], "median_profile_ms": 1097.5, "median_peak_task_ms": 726}
+phase3/scale_5m_skew10_cache hit {"n": 3, "median_ms": 3339.7, "range_ms": [3247.4, 3572.7], "median_profile_ms": 0.8, "median_peak_task_ms": 724}
+phase3/scale_5m_skew70_cache miss_created {"n": 1, "median_ms": 4015.8, "range_ms": [4015.8, 4015.8], "median_profile_ms": 1110.6, "median_peak_task_ms": 930}
+phase3/scale_5m_skew70_cache hit {"n": 3, "median_ms": 4001.4, "range_ms": [3995.4, 4065.8], "median_profile_ms": 1.1, "median_peak_task_ms": 978}
+drift workload_a miss_created {"n": 1, "median_ms": 3758.3, "range_ms": [3758.3, 3758.3], "median_profile_ms": 899.4, "median_peak_task_ms": null}
+drift workload_a hit {"n": 1, "median_ms": 3522.7, "range_ms": [3522.7, 3522.7], "median_profile_ms": 0.7, "median_peak_task_ms": null}
+drift workload_b miss_created {"n": 1, "median_ms": 3889.1, "range_ms": [3889.1, 3889.1], "median_profile_ms": 919.7, "median_peak_task_ms": null}
+drift workload_b hit {"n": 1, "median_ms": 3720.7, "range_ms": [3720.7, 3720.7], "median_profile_ms": 0.8, "median_peak_task_ms": null}
+drift B native {"n": 1, "median_ms": 3610.2, "range_ms": [3610.2, 3610.2], "median_profile_ms": 0, "median_peak_task_ms": null}
