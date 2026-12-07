@@ -5,7 +5,7 @@ AMS 560 Big Data Systems · Fall 2026 · Group 2 · Stony Brook University · Pr
 ## 1. Repository and frozen version
 
 Repository: <https://github.com/MSaiCharan2334/SkewShield>.
-Audited core implementation: [`a869a63a805fbe87276afd66428f469e24188b7e`](https://github.com/MSaiCharan2334/SkewShield/commit/a869a63a805fbe87276afd66428f469e24188b7e). The final documentation/evidence release is [v1.0.1](https://github.com/MSaiCharan2334/SkewShield/tree/v1.0.1). The final evidence is `skewshield_final_evidence.zip` at the repository root; `scripts/reproduce_report.py` regenerates the report statistics. Historical starter README inside the evidence ZIP is preserved for provenance, not current instructions.
+Audited core implementation: [`a869a63a805fbe87276afd66428f469e24188b7e`](https://github.com/MSaiCharan2334/SkewShield/commit/a869a63a805fbe87276afd66428f469e24188b7e). The final documentation/evidence release is [v1.0.2](https://github.com/MSaiCharan2334/SkewShield/tree/v1.0.2). The final evidence is `skewshield_final_evidence.zip` at the repository root; `scripts/reproduce_report.py` regenerates the report statistics. Historical starter README inside the evidence ZIP is preserved for provenance, not current instructions.
 
 **Completed:** synthetic generator, Amazon All Beauty preparation, legacy and refined policies, selective salted inner join, profile caching, optional plan guards, baseline comparisons, output-signature checks, event-log diagnostics, and drift test. This is a DataFrame-level prototype, not a Spark-core extension. No claim of universal speedup or calibrated runtime prediction.
 
@@ -30,13 +30,12 @@ Cache hits reuse profile and fanouts only with matching version, absolute data p
 
 ## 3. Environment and dependencies
 
-Recorded local environment: macOS ARM64, Python 3.14.4, OpenJDK 17.0.21, PySpark 4.2.0, `local[4]`, 64 shuffle partitions (preflight uses `local[2]`, 4 partitions). Exact CPU model, RAM and per-run resource telemetry were not recorded in the supplied evidence. Use the recorded versions for closest reproduction. `requirements.txt` pins PySpark and bounds pytest; it is not a full lockfile. Run on a host with adequate memory/disk for Parquet and Spark logs. No cluster-wide conclusions.
+Recorded local environment: macOS ARM64, Python 3.14.4, OpenJDK 17.0.21, PySpark 4.2.0, `local[4]`, 64 shuffle partitions (preflight uses `local[2]`, 4 partitions). Benchmark hardware: Apple MacBook Air (Mac16,12), Apple M4 chip with 10 CPU cores (4 performance and 6 efficiency), and 16 GB RAM. Hardware specifications were confirmed on the original benchmark host during final submission verification. Per-run resource telemetry was not recorded. Use the recorded versions for closest reproduction. `requirements.txt` pins PySpark and bounds pytest; it is not a full lockfile. Run on a host with adequate memory/disk for Parquet and Spark logs. No cluster-wide conclusions.
 
 ```bash
 git clone https://github.com/MSaiCharan2334/SkewShield.git
 cd SkewShield
-# Once the release is published:
-git checkout v1.0.0
+git checkout v1.0.2
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -59,7 +58,7 @@ The script de-duplicates by run ID, checks signatures within 10 workload definit
 
 ### B. Rerun benchmark workloads (fresh inputs, fresh cache files)
 
-Run from the repository root; the following bash functions preserve the CLI options. These commands reconstruct the key configurations; exact old execution order and machine state are not fully archived. Do not overwrite archived results. Cache filenames below must be new for the initial run; use a new reproduction directory on repeated invocations. A new Spark process is launched for each run. Data generation is untimed.
+Run from the repository root in a Bash shell (execute `bash` first if using Zsh). Keep Sections 4B and 4C in the same Bash session because Section 4C reuses the functions and variables defined below. The following Bash functions preserve the CLI options. These commands reconstruct the key configurations; exact old execution order and machine state are not fully archived. Do not overwrite archived results. Cache filenames below must be new for the initial run; use a new reproduction directory on repeated invocations. A new Spark process is launched for each run. Data generation is untimed.
 
 ```bash
 set -e
@@ -151,4 +150,4 @@ AI assistance was used for research organization, code and documentation assista
 
 Correctness: every successful run matches its workload's signature; all Amazon runs match the independently prepared reference. A count, modular hash sum and payload length sum are a practical regression oracle, not a proof against every possible collision. The salting rewrite preserves non-null equijoin pairs by assigning one left salt and making one right copy at that salt for each matching right row. 185 final SortMergeJoin plans and 8 BroadcastHashJoin plans recorded. The cached development result (4 trials each, native AQE skew splitting disabled) reduces median runtime 12.01% and peak task 64.97%; holdout reduces peak 32.88% but runtime is 0.25% higher. Enabled native AQE wins the interleaved ablation. Amazon guard returns close to native runtime; no significant speedup established. Drift rejects stale cache but provides no reliable speed claim (single observations). Full cold-start superiority, calibrated costs, strong natural-skew validation, multi-hot-key and high replication sweeps, cluster-scale results and automatic optimal AQE tuning remain unestablished.
 
-Before publication verify `git status`, run tests and report reproduction, commit README, scripts and evidence, tag the documentation release, push, and test instructor access. Raw data, event logs, and generated results stay excluded by `.gitignore`. Keep original evidence immutable. The final report is intended to be uploaded separately as PDF; code is hosted in GitHub.
+For submission verification, check the frozen release, run the unit tests and report reproduction script, and confirm instructor access to the public repository. Raw data, event logs, and generated results stay excluded by `.gitignore`. Keep original evidence immutable. The final report is intended to be uploaded separately as PDF; code is hosted in GitHub.
